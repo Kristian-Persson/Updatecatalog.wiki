@@ -1,4 +1,4 @@
- Kör detta kommando i powershell för att skapa ett SHA-256 Code Signing Certifikat:
+## Steg 1: Kör detta kommando i powershell för att skapa ett SHA-256 Code Signing Certifikat.  
 
 ```powershell
 $cert = New-SelfSignedCertificate `
@@ -15,10 +15,9 @@ $cert = New-SelfSignedCertificate `
 ✅ Giltigt i 5 år  
 ✅ Använder SHA-256, vilket krävs för SCCM  
   
-## Exportera Certifikatet för Användning
-### Nu måste vi exportera det så att du kan använda det för signering.
+## Steg 2: Exportera Certifikatet för Användning
 
-### 1️⃣ Exportera till en PFX-fil (privat nyckel ingår)
+### Exportera till en PFX-fil (privat nyckel ingår)
 ```powershell
 
 $CertThumbprint = (Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -match "MyCompany Code Signing"}).Thumbprint
@@ -29,7 +28,7 @@ Export-PfxCertificate -Cert "Cert:\LocalMachine\My\$CertThumbprint" -FilePath "C
 ## Steg 3: Installera Certifikatet för Signering
 ### SCCM och Windows måste lita på certifikatet.
 
-##Importera certifikatet till Trusted Root & Trusted Publishers
+### Importera certifikatet till Trusted Root & Trusted Publishers
 
 ```powershell
 
