@@ -17,4 +17,9 @@ makecab /F C:\UpdateCatalog\GoogleChrome\chrome.ddf
 .Set Compress=on  
 C:\UpdateCatalog\GoogleChrome\Version_123\chrome.msi  
 
+➡️ What this does:  
+MaxDiskSize=1000000000 → Prevents excessive fragmentation.  
+CompressionType=MSZIP → Faster than default LZX compression.  
+Cabinet=on & Compress=on → Ensures proper compression.  
+
 Now you have ChromeUpdate.cab that can be part of your catalog.
