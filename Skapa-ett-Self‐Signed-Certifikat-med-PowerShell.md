@@ -82,5 +82,3 @@ Undvik att lägga PFX-filen på servrar som används av andra
 ✅ Signera ditt update catalog (.cab) med signtool.  
 ✅ Förvara PFX-filen säkert i ett vault eller en krypterad enhet.  
 ✅ Om andra företag ska lita på ditt certifikat, köp ett från DigiCert eller GlobalSign.  
-
-Vill du ha hjälp att sätta upp en certifikatserver (PKI) för att hantera signeringar internt? 
