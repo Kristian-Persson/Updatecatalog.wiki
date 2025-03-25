@@ -61,4 +61,17 @@ signtool sign /v /fd SHA256 /f C:\Certs\MyCodeSignCert.pfx /p MyStrongPassword12
 cmd
 signtool verify /pa /v C:\UpdateCatalog\GoogleChromeUpdate.cab
 ```
-✅ Om allt gick rätt ser du "Successfully verified".
+✅ Om allt gick rätt ser du "Successfully verified".  
+## Steg 5: Förvara Certifikatet på ett Säkert Sätt
+### Eftersom PFX-filen innehåller din privata nyckel, är det extremt viktigt att lagra den på rätt sätt.
+
+Säkra sätt att förvara certifikatet
+Lagra det på en säker plats, t.ex.
+
+En krypterad USB-sticka
+
+Ett säkerhetsvault (t.ex. Bitwarden, KeePass)
+
+Använd en certifikattjänst som Azure Key Vault eller AWS KMS
+
+Undvik att lägga PFX-filen på servrar som används av andra
