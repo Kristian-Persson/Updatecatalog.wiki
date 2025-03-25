@@ -11,6 +11,10 @@ makecab /F C:\UpdateCatalog\GoogleChrome\chrome.ddf
 4️⃣  Where chrome.ddf contains:  
 .Set CabinetNameTemplate=ChromeUpdate.cab  
 .Set DiskDirectory1=C:\UpdateCatalog\GoogleChrome  
-"C:\UpdateCatalog\GoogleChrome\Version_123\chrome.msi"  
+.Set MaxDiskSize=1000000000  
+.Set CompressionType=MSZIP  
+.Set Cabinet=on  
+.Set Compress=on  
+C:\UpdateCatalog\GoogleChrome\Version_123\chrome.msi  
 
 Now you have ChromeUpdate.cab that can be part of your catalog.
