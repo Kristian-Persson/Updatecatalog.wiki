@@ -9,7 +9,7 @@ C:\UpdateCatalog\GoogleChrome\Version_123\
 3️⃣
 Use Microsoft's MakeCab Tool to package it:
 makecab /F C:\UpdateCatalog\GoogleChrome\chrome.ddf
-Where chrome.ddf contains:
+
 
 4️⃣ 
 Where chrome.ddf contains:
