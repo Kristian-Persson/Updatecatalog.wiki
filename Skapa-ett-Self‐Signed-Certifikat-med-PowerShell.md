@@ -13,4 +13,53 @@ $cert = New-SelfSignedCertificate `
 ✅ Skapar ett certifikat för kodsignering  
 ✅ Lägger det i LocalMachine Store  
 ✅ Giltigt i 5 år  
-✅ Använder SHA-256, vilket krävs för SCCM
+✅ Använder SHA-256, vilket krävs för SCCM  
+  
+## Exportera Certifikatet för Användning
+### Nu måste vi exportera det så att du kan använda det för signering.
+
+### 1️⃣ Exportera till en PFX-fil (privat nyckel ingår)
+```powershell
+
+$CertThumbprint = (Get-ChildItem Cert:\LocalMachine\My | Where-Object {$_.Subject -match "MyCompany Code Signing"}).Thumbprint
+Export-PfxCertificate -Cert "Cert:\LocalMachine\My\$CertThumbprint" -FilePath "C:\Certs\MyCodeSignCert.pfx" -Password (ConvertTo-SecureString -String "MyStrongPassword123" -Force -AsPlainText)
+```
+📌 Spara lösenordet på en säker plats (t.ex. en lösenordshanterare).  
+
+## Steg 3: Installera Certifikatet för Signering
+### SCCM och Windows måste lita på certifikatet.
+
+##Importera certifikatet till Trusted Root & Trusted Publishers
+
+```powershell
+
+Import-PfxCertificate -FilePath "C:\Certs\MyCodeSignCert.pfx" `
+  -CertStoreLocation Cert:\LocalMachine\Root `
+  -Password (ConvertTo-SecureString -String "MyStrongPassword123" -Force -AsPlainText)
+
+Import-PfxCertificate -FilePath "C:\Certs\MyCodeSignCert.pfx" `
+  -CertStoreLocation Cert:\LocalMachine\TrustedPublisher `
+  -Password (ConvertTo-SecureString -String "MyStrongPassword123" -Force -AsPlainText)
+```
+➡️ Nu litar Windows på ditt certifikat!  
+  
+## Steg 4: Signera Update Catalog (.CAB-filen)
+
+### Kör detta kommando för att signera filen:
+
+```Bash
+cmd
+signtool sign /v /fd SHA256 /f C:\Certs\MyCodeSignCert.pfx /p MyStrongPassword123 /t http://timestamp.digicert.com C:\UpdateCatalog\GoogleChromeUpdate.cab
+```
+➡️ Förklaring av parametrarna:  
+/fd SHA256 → Använder SHA-256 signatur  
+/f C:\Certs\MyCodeSignCert.pfx → Använder certifikatet  
+/p MyStrongPassword123 → Lösenord för PFX-filen  
+/t http://timestamp.digicert.com → Timestamp så att signaturen är giltig även efter certifikatets utgångsdatum  
+
+2️⃣ Verifiera signeringen:
+```Bash
+cmd
+signtool verify /pa /v C:\UpdateCatalog\GoogleChromeUpdate.cab
+```
+✅ Om allt gick rätt ser du "Successfully verified".
