@@ -1,6 +1,7 @@
 1️⃣ Create an Update Package (Google Chrome MSI Example)
 Download the Google Chrome Enterprise MSI from:
 https://dl.google.com/tag/s/dl/chrome/install/googlechromestandaloneenterprise64.msi
+
 2️⃣
 Place it in a structured folder like:
 C:\UpdateCatalog\GoogleChrome\Version_123\
